@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Шпаргалкалар</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .category {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .cheatsheets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .cheatsheet-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            padding: 25px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cheatsheet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+            border-left-color: #764ba2;
+        }
+
+        .cheatsheet-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .cheatsheet-card h2 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .cheatsheet-card p {
+            color: #666;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        @media (max-width: 768px) {
+            .cheatsheets-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📜 JavaScript Шпаргалкалар</h1>
+            <p class="subtitle">Бардык шпаргалкалар студенттер үчүн даярдалган</p>
+        </header>
+
+        <!-- Негизги Концепциялар -->
+        <div class="category">
+            <h2 class="category-title">📚 Негизги Концепциялар</h2>
+            <div class="cheatsheets-grid">
+                <a href="javascript-intro-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">📜</span>
+                    <h2>JavaScript Негиздер</h2>
+                    <p>JavaScript деген эмне? Браузерде кантип иштейт? JavaScript Engine, DOM, браузердеги функциялар, практикалык мисалдар.</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- DOM Manipulation -->
+        <div class="category">
+            <h2 class="category-title">🌳 DOM Manipulation</h2>
+            <div class="cheatsheets-grid">
+                <a href="dom-manipulation-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">🌳</span>
+                    <h2>DOM Manipulation (Терең)</h2>
+                    <p>DOM манипуляциясы. classList, createElement, append, prepend, remove. Практикалык мисалдар жана кеңештер.</p>
+                </a>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px; padding-top: 30px; border-top: 3px solid #667eea;">
+            <p style="font-size: 1.2em; color: #666;">
+                <strong>Жакшы окуу! 🚀</strong>
+            </p>
+            <p style="margin-top: 10px; color: #888;">
+                Бардык шпаргалкалар студенттер үчүн даярдалган
+            </p>
+        </div>
+    </div>
+</body>
+</html>

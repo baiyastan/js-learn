@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation - Шпаргалка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        h4 {
+            color: #667eea;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #e0e7ff15 0%, #c7d2fe15 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .code-block code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            white-space: pre;
+            display: block;
+        }
+
+        .keyword {
+            color: #c792ea;
+        }
+
+        .string {
+            color: #c3e88d;
+        }
+
+        .function {
+            color: #82aaff;
+        }
+
+        .comment {
+            color: #546e7a;
+            font-style: italic;
+        }
+
+        .number {
+            color: #f78c6c;
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .visual-diagram {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+        }
+
+        .flow-box {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        .flow-arrow {
+            display: inline-block;
+            font-size: 2em;
+            color: #667eea;
+            margin: 0 10px;
+        }
+
+        .step-by-step {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .visual-explanation {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌳 DOM Manipulation (Терең)</h1>
+        <div class="intro">
+            <p><strong>Деталдуу шпаргалка студенттер үчүн</strong></p>
+            <p><strong>DOM Manipulation</strong> - бул веб-барактардын элементтери менен иштөө. Аны менен элементтерди түзө, өзгөртө жана жок кыла аласыз.</p>
+        </div>
+
+        <!-- DOM деген эмне? -->
+        <div class="section">
+            <h2>🎯 DOM деген эмне?</h2>
+            <div class="card">
+                <div class="card-title">Аныктама</div>
+                <p><strong>DOM (Document Object Model)</strong> - бул HTML документтин структурасын көрсөткөн объект модел. Аны менен JavaScript'тен HTML элементтери менен иштөө мүмкүн.</p>
+            </div>
+
+            <div class="info-box">
+                <strong>ℹ️ DOM Структурасы:</strong><br>
+                Document → Element → Node<br>
+                Бардык HTML элементтер DOM'до объект катары көрсөтүлөт.
+            </div>
+        </div>
+
+        <!-- classList -->
+        <div class="section">
+            <h2>🎨 classList - CSS классдар менен иштөө</h2>
+
+            <div class="card">
+                <div class="card-title">classList - CSS классдарды башкаруу</div>
+                <p><strong>classList</strong> - бул элементтин CSS классдарын башкаруу үчүн объект. Аны менен классдарды кошуп, алып салып жана текшере аласыз.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>1. classList.add() - Класс кошуу</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML элемент алуу</span>
+<span class="keyword">const</span> element = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.myElement'</span>);
+
+<span class="comment">// Биринчи класс кошуу</span>
+element.classList.<span class="function">add</span>(<span class="string">'active'</span>);
+
+<span class="comment">// Көп класс кошуу</span>
+element.classList.<span class="function">add</span>(<span class="string">'active'</span>, <span class="string">'highlight'</span>, <span class="string">'selected'</span>);
+
+<span class="comment">// Мисал: Кнопкага басылганда класс кошуу</span>
+<span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#myButton'</span>);
+<span class="keyword">const</span> box = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.box'</span>);
+
+button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    box.classList.<span class="function">add</span>(<span class="string">'active'</span>);
+});</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. classList.remove() - Класс алып салуу</h4>
+                <div class="code-block">
+<code><span class="keyword">const</span> element = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.myElement'</span>);
+
+<span class="comment">// Биринчи класс алып салуу</span>
+element.classList.<span class="function">remove</span>(<span class="string">'active'</span>);
+
+<span class="comment">// Көп класс алып салуу</span>
+element.classList.<span class="function">remove</span>(<span class="string">'active'</span>, <span class="string">'highlight'</span>, <span class="string">'selected'</span>);
+
+<span class="comment">// Мисал: Кнопкага басылганда класс алып салуу</span>
+<span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#myButton'</span>);
+<span class="keyword">const</span> box = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.box'</span>);
+
+button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    box.classList.<span class="function">remove</span>(<span class="string">'active'</span>);
+});</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>3. classList.toggle() - Классты алмаштыруу</h4>
+                <div class="code-block">
+<code><span class="keyword">const</span> element = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.myElement'</span>);
+
+<span class="comment">// Классты алмаштыруу (бар болсо алып салат, жок болсо кошот)</span>
+element.classList.<span class="function">toggle</span>(<span class="string">'active'</span>);
+
+<span class="comment">// Мисал: Тоггле кнопкасы</span>
+<span class="keyword">const</span> toggleButton = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#toggleButton'</span>);
+<span class="keyword">const</span> menu = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.menu'</span>);
+
+toggleButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    menu.classList.<span class="function">toggle</span>(<span class="string">'open'</span>);
+});</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>4. classList.contains() - Класс барбы текшерүү</h4>
+                <div class="code-block">
+<code><span class="keyword">const</span> element = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.myElement'</span>);
+
+<span class="comment">// Класс барбы текшерүү</span>
+<span class="keyword">if</span> (element.classList.<span class="function">contains</span>(<span class="string">'active'</span>)) {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">'Класс бар'</span>);
+} <span class="keyword">else</span> {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">'Класс жок'</span>);
+}
+
+<span class="comment">// Мисал: Класс бар болсо алып салуу, жок болсо кошуу</span>
+<span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#myButton'</span>);
+
+button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    <span class="keyword">const</span> element = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.box'</span>);
+    
+    <span class="keyword">if</span> (element.classList.<span class="function">contains</span>(<span class="string">'active'</span>)) {
+        element.classList.<span class="function">remove</span>(<span class="string">'active'</span>);
+    } <span class="keyword">else</span> {
+        element.classList.<span class="function">add</span>(<span class="string">'active'</span>);
+    }
+});</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>5. classList.replace() - Классты алмаштыруу</h4>
+                <div class="code-block">
+<code><span class="keyword">const</span> element = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.myElement'</span>);
+
+<span class="comment">// Эски классты жаңы класска алмаштыруу</span>
+element.classList.<span class="function">replace</span>(<span class="string">'oldClass'</span>, <span class="string">'newClass'</span>);
+
+<span class="comment">// Мисал: Тема алмаштыруу</span>
+<span class="keyword">const</span> themeButton = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#themeButton'</span>);
+<span class="keyword">const</span> body = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'body'</span>);
+
+themeButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    <span class="keyword">if</span> (body.classList.<span class="function">contains</span>(<span class="string">'light-theme'</span>)) {
+        body.classList.<span class="function">replace</span>(<span class="string">'light-theme'</span>, <span class="string">'dark-theme'</span>);
+    } <span class="keyword">else</span> {
+        body.classList.<span class="function">replace</span>(<span class="string">'dark-theme'</span>, <span class="string">'light-theme'</span>);
+    }
+});</code>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">classList методдору:</div>
+                <ul class="features">
+                    <li><strong>add()</strong> - Класс кошуу</li>
+                    <li><strong>remove()</strong> - Класс алып салуу</li>
+                    <li><strong>toggle()</strong> - Классты алмаштыруу</li>
+                    <li><strong>contains()</strong> - Класс барбы текшерүү</li>
+                    <li><strong>replace()</strong> - Классты алмаштыруу</li>
+                    <li><strong>item()</strong> - Индекс боюнча класс алуу</li>
+                    <li><strong>length</strong> - Классдардын саны</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- createElement -->
+        <div class="section">
+            <h2>🔨 createElement() - Жаңы элемент түзүү</h2>
+
+            <div class="card">
+                <div class="card-title">createElement() - HTML элемент түзүү</div>
+                <p><strong>document.createElement()</strong> - бул жаңы HTML элемент түзүү үчүн метод. Аны менен динамикалык элементтерди түзө аласыз.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>1. Жөнөкөй элемент түзүү</h4>
+                <div class="code-block">
+<code><span class="comment">// div элемент түзүү</span>
+<span class="keyword">const</span> div = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+
+<span class="comment">// p (параграф) элемент түзүү</span>
+<span class="keyword">const</span> paragraph = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'p'</span>);
+
+<span class="comment">// button элемент түзүү</span>
+<span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'button'</span>);
+
+<span class="comment">// img элемент түзүү</span>
+<span class="keyword">const</span> image = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'img'</span>);
+
+<span class="comment">// input элемент түзүү</span>
+<span class="keyword">const</span> input = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'input'</span>);</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. Элементти конфигурациялоо (textContent, innerHTML, attributes)</h4>
+                <div class="code-block">
+<code><span class="comment">// div элемент түзүү</span>
+<span class="keyword">const</span> div = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+
+<span class="comment">// Текст кошуу (textContent)</span>
+div.textContent = <span class="string">'Менин мазмунум'</span>;
+
+<span class="comment">// HTML кошуу (innerHTML)</span>
+div.innerHTML = <span class="string">'&lt;strong&gt;Калың текст&lt;/strong&gt; &lt;em&gt;Курсив текст&lt;/em&gt;'</span>;
+
+<span class="comment">// ID кошуу</span>
+div.id = <span class="string">'myDiv'</span>;
+
+<span class="comment">// Класс кошуу</span>
+div.className = <span class="string">'container active'</span>;
+
+<span class="comment">// Класстарды кошуу (classList менен)</span>
+div.classList.<span class="function">add</span>(<span class="string">'container'</span>, <span class="string">'active'</span>);
+
+<span class="comment">// Атрибут кошуу (setAttribute)</span>
+div.<span class="function">setAttribute</span>(<span class="string">'data-id'</span>, <span class="string">'123'</span>);
+div.<span class="function">setAttribute</span>(<span class="string">'title'</span>, <span class="string">'Менин баштыгым'</span>);
+
+<span class="comment">// Стиль кошуу</span>
+div.style.backgroundColor = <span class="string">'blue'</span>;
+div.style.color = <span class="string">'white'</span>;
+div.style.padding = <span class="string">'20px'</span>;</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>3. Практикалык мисал: Карточка түзүү</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">createCard</span>(title, description, imageUrl) {
+    <span class="comment">// Карточка контейнер</span>
+    <span class="keyword">const</span> card = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+    card.classList.<span class="function">add</span>(<span class="string">'card'</span>);
+    
+    <span class="comment">// Сүрөт</span>
+    <span class="keyword">const</span> image = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'img'</span>);
+    image.src = imageUrl;
+    image.alt = title;
+    image.classList.<span class="function">add</span>(<span class="string">'card-image'</span>);
+    
+    <span class="comment">// Баштык</span>
+    <span class="keyword">const</span> heading = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'h3'</span>);
+    heading.textContent = title;
+    heading.classList.<span class="function">add</span>(<span class="string">'card-title'</span>);
+    
+    <span class="comment">// Описание</span>
+    <span class="keyword">const</span> desc = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'p'</span>);
+    desc.textContent = description;
+    desc.classList.<span class="function">add</span>(<span class="string">'card-description'</span>);
+    
+    <span class="comment">// Кнопка</span>
+    <span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'button'</span>);
+    button.textContent = <span class="string">'Кошуу'</span>;
+    button.classList.<span class="function">add</span>(<span class="string">'card-button'</span>);
+    
+    <span class="comment">// Элементтерди карточкага кошуу</span>
+    card.<span class="function">appendChild</span>(image);
+    card.<span class="function">appendChild</span>(heading);
+    card.<span class="function">appendChild</span>(desc);
+    card.<span class="function">appendChild</span>(button);
+    
+    <span class="keyword">return</span> card;
+}
+
+<span class="comment">// Карточка түзүү жана DOM'га кошуу</span>
+<span class="keyword">const</span> card = <span class="function">createCard</span>(
+    <span class="string">'Менин карточкам'</span>,
+    <span class="string">'Бул карточканын описаниси'</span>,
+    <span class="string">'https://example.com/image.jpg'</span>
+);
+
+<span class="keyword">const</span> container = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.container'</span>);
+container.<span class="function">appendChild</span>(card);</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>4. Практикалык мисал: Лист элемент түзүү</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">createListItem</span>(text) {
+    <span class="keyword">const</span> li = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'li'</span>);
+    li.textContent = text;
+    li.classList.<span class="function">add</span>(<span class="string">'list-item'</span>);
+    
+    <span class="comment">// Жок кылуу кнопкасы</span>
+    <span class="keyword">const</span> deleteButton = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'button'</span>);
+    deleteButton.textContent = <span class="string">'Жок кылуу'</span>;
+    deleteButton.classList.<span class="function">add</span>(<span class="string">'delete-btn'</span>);
+    
+    deleteButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        li.<span class="function">remove</span>();
+    });
+    
+    li.<span class="function">appendChild</span>(deleteButton);
+    
+    <span class="keyword">return</span> li;
+}
+
+<span class="comment">// Лист элемент кошуу</span>
+<span class="keyword">const</span> addButton = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#addButton'</span>);
+<span class="keyword">const</span> list = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#myList'</span>);
+<span class="keyword">const</span> input = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#itemInput'</span>);
+
+addButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    <span class="keyword">const</span> text = input.value.trim();
+    <span class="keyword">if</span> (text) {
+        <span class="keyword">const</span> listItem = <span class="function">createListItem</span>(text);
+        list.<span class="function">appendChild</span>(listItem);
+        input.value = <span class="string">''</span>;
+    }
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- append, prepend -->
+        <div class="section">
+            <h2>➕ append() жана prepend() - Элементтерди кошуу</h2>
+
+            <div class="card">
+                <div class="card-title">append() жана prepend()</div>
+                <p><strong>append()</strong> - элементтин акыркы баласы катары кошуу.<br>
+                <strong>prepend()</strong> - элементтин биринчи баласы катары кошуу.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>1. append() - Акыркыга кошуу</h4>
+                <div class="code-block">
+<code><span class="keyword">const</span> container = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.container'</span>);
+
+<span class="comment">// Биринчи элемент кошуу</span>
+<span class="keyword">const</span> div1 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+div1.textContent = <span class="string">'Биринчи элемент'</span>;
+container.<span class="function">append</span>(div1);
+
+<span class="comment">// Экинчи элемент кошуу</span>
+<span class="keyword">const</span> div2 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+div2.textContent = <span class="string">'Экинчи элемент'</span>;
+container.<span class="function">append</span>(div2);
+
+<span class="comment">// Көп элемент кошуу</span>
+<span class="keyword">const</span> div3 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+<span class="keyword">const</span> div4 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+div3.textContent = <span class="string">'Үчүнчү элемент'</span>;
+div4.textContent = <span class="string">'Төртүнчү элемент'</span>;
+container.<span class="function">append</span>(div3, div4);
+
+<span class="comment">// Текст кошуу (текст нод кошуу)</span>
+container.<span class="function">append</span>(<span class="string">'Текст кошуу'</span>);</code>
+                </div>
+            </div>
+
+            <div class="visual-explanation">
+                <h4>📌 append() кылыгы:</h4>
+                <p><strong>Баштапкы абал:</strong></p>
+                <pre>&lt;div class="container"&gt;
+    &lt;div&gt;Элемент 1&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <p><strong>append() кийин:</strong></p>
+                <pre>&lt;div class="container"&gt;
+    &lt;div&gt;Элемент 1&lt;/div&gt;
+    &lt;div&gt;Жаңы элемент&lt;/div&gt;  ← акыркыга кошулду
+&lt;/div&gt;</pre>
+            </div>
+
+            <div class="example-box">
+                <h4>2. prepend() - Биринчиге кошуу</h4>
+                <div class="code-block">
+<code><span class="keyword">const</span> container = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.container'</span>);
+
+<span class="comment">// Биринчи элемент кошуу</span>
+<span class="keyword">const</span> div1 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+div1.textContent = <span class="string">'Биринчи элемент'</span>;
+container.<span class="function">prepend</span>(div1);
+
+<span class="comment">// Экинчи элемент кошуу</span>
+<span class="keyword">const</span> div2 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+div2.textContent = <span class="string">'Экинчи элемент'</span>;
+container.<span class="function">prepend</span>(div2);
+
+<span class="comment">// Көп элемент кошуу</span>
+<span class="keyword">const</span> div3 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+<span class="keyword">const</span> div4 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+div3.textContent = <span class="string">'Үчүнчү элемент'</span>;
+div4.textContent = <span class="string">'Төртүнчү элемент'</span>;
+container.<span class="function">prepend</span>(div3, div4);</code>
+                </div>
+            </div>
+
+            <div class="visual-explanation">
+                <h4>📌 prepend() кылыгы:</h4>
+                <p><strong>Баштапкы абал:</strong></p>
+                <pre>&lt;div class="container"&gt;
+    &lt;div&gt;Элемент 1&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <p><strong>prepend() кийин:</strong></p>
+                <pre>&lt;div class="container"&gt;
+    &lt;div&gt;Жаңы элемент&lt;/div&gt;  ← биринчиге кошулду
+    &lt;div&gt;Элемент 1&lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+
+            <div class="example-box">
+                <h4>3. append() жана prepend() айырмасы</h4>
+                <div class="code-block">
+<code><span class="keyword">const</span> container = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.container'</span>);
+
+<span class="comment">// Бир элемент бар</span>
+<span class="keyword">const</span> existingDiv = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+existingDiv.textContent = <span class="string">'Бар болгон элемент'</span>;
+container.<span class="function">append</span>(existingDiv);
+
+<span class="comment">// prepend() менен кошуу (биринчиге)</span>
+<span class="keyword">const</span> prependedDiv = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+prependedDiv.textContent = <span class="string">'prepend() менен'</span>;
+container.<span class="function">prepend</span>(prependedDiv);
+
+<span class="comment">// append() менен кошуу (акыркыга)</span>
+<span class="keyword">const</span> appendedDiv = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+appendedDiv.textContent = <span class="string">'append() менен'</span>;
+container.<span class="function">append</span>(appendedDiv);
+
+<span class="comment">// Натыйжа:</span>
+<span class="comment">// 1. prepend() менен (биринчи)</span>
+<span class="comment">// 2. Бар болгон элемент</span>
+<span class="comment">// 3. append() менен (акыркы)</span></code>
+                </div>
+            </div>
+
+            <div class="comparison">
+                <div class="example-box">
+                    <h4>appendChild() (эски метод)</h4>
+                    <div class="code-block">
+<code><span class="keyword">const</span> container = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.container'</span>);
+<span class="keyword">const</span> div = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+
+<span class="comment">// Тек биринчи элемент кошулат</span>
+container.<span class="function">appendChild</span>(div);
+
+<span class="comment">// Көп элемент кошуу үчүн:</span>
+container.<span class="function">appendChild</span>(div1);
+container.<span class="function">appendChild</span>(div2);
+container.<span class="function">appendChild</span>(div3);</code>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>append() (жаңы метод)</h4>
+                    <div class="code-block">
+<code><span class="keyword">const</span> container = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.container'</span>);
+<span class="keyword">const</span> div1 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+<span class="keyword">const</span> div2 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+<span class="keyword">const</span> div3 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+
+<span class="comment">// Көп элемент бир эле жолдо кошулат</span>
+container.<span class="function">append</span>(div1, div2, div3);
+
+<span class="comment">// Текст да кошулат</span>
+container.<span class="function">append</span>(<span class="string">'Текст'</span>, div1);</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- remove -->
+        <div class="section">
+            <h2>🗑️ remove() - Элемент жок кылуу</h2>
+
+            <div class="card">
+                <div class="card-title">remove() - Элементти DOM'дон алып салуу</div>
+                <p><strong>remove()</strong> - бул элементти DOM'дон толук алып салуу үчүн метод. Аны менен элементтерди динамикалык жок кыла аласыз.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>1. remove() - Жөнөкөй жок кылуу</h4>
+                <div class="code-block">
+<code><span class="keyword">const</span> element = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.myElement'</span>);
+
+<span class="comment">// Элементти жок кылуу</span>
+element.<span class="function">remove</span>();
+
+<span class="comment">// Мисал: Кнопкага басылганда элемент жок кылуу</span>
+<span class="keyword">const</span> deleteButton = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#deleteButton'</span>);
+<span class="keyword">const</span> box = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.box'</span>);
+
+deleteButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    box.<span class="function">remove</span>();
+});</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. Практикалык мисал: Лист элемент жок кылуу</h4>
+                <div class="code-block">
+<code><span class="comment">// Лист элемент жок кылуу</span>
+<span class="keyword">const</span> listItems = <span class="function">document</span>.<span class="function">querySelectorAll</span>(<span class="string">'.list-item'</span>);
+
+listItems.<span class="function">forEach</span>((item) => {
+    <span class="keyword">const</span> deleteButton = item.<span class="function">querySelector</span>(<span class="string">'.delete-btn'</span>);
+    
+    deleteButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        item.<span class="function">remove</span>();
+    });
+});
+
+<span class="comment">// Же бир жолдо:</span>
+<span class="keyword">const</span> deleteButtons = <span class="function">document</span>.<span class="function">querySelectorAll</span>(<span class="string">'.delete-btn'</span>);
+
+deleteButtons.<span class="function">forEach</span>((button) => {
+    button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        button.parentElement.<span class="function">remove</span>();
+    });
+});</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>3. Практикалык мисал: Карточка жок кылуу</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">createCard</span>(title, description) {
+    <span class="keyword">const</span> card = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+    card.classList.<span class="function">add</span>(<span class="string">'card'</span>);
+    
+    <span class="keyword">const</span> heading = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'h3'</span>);
+    heading.textContent = title;
+    
+    <span class="keyword">const</span> desc = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'p'</span>);
+    desc.textContent = description;
+    
+    <span class="comment">// Жок кылуу кнопкасы</span>
+    <span class="keyword">const</span> deleteButton = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'button'</span>);
+    deleteButton.textContent = <span class="string">'Жок кылуу'</span>;
+    deleteButton.classList.<span class="function">add</span>(<span class="string">'delete-btn'</span>);
+    
+    <span class="comment">// Жок кылуу функциясы</span>
+    deleteButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        card.<span class="function">remove</span>();
+    });
+    
+    card.<span class="function">append</span>(heading, desc, deleteButton);
+    
+    <span class="keyword">return</span> card;
+}
+
+<span class="comment">// Карточка түзүү жана кошуу</span>
+<span class="keyword">const</span> container = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.container'</span>);
+<span class="keyword">const</span> addButton = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#addCardButton'</span>);
+
+addButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    <span class="keyword">const</span> card = <span class="function">createCard</span>(<span class="string">'Жаңы карточка'</span>, <span class="string">'Бул карточканын описаниси'</span>);
+    container.<span class="function">append</span>(card);
+});</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>4. removeChild() (эски метод) жана remove() (жаңы метод)</h4>
+                <div class="code-block">
+<code><span class="comment">// removeChild() - эски метод</span>
+<span class="keyword">const</span> parent = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.parent'</span>);
+<span class="keyword">const</span> child = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.child'</span>);
+
+<span class="comment">// Ата-энесинен алып салуу керек</span>
+parent.<span class="function">removeChild</span>(child);
+
+<span class="comment">// remove() - жаңы метод (көп колдонулат)</span>
+<span class="keyword">const</span> element = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'.myElement'</span>);
+
+<span class="comment">// Тек элементтен алып салуу керек</span>
+element.<span class="function">remove</span>();
+
+<span class="comment">// remove() оңойра жана кыскараак!</span></code>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Маанилүү:</strong><br>
+                - <strong>remove()</strong> - элементти толук DOM'дон алып салат<br>
+                - Элемент жок кылгандан кийин, ага кайра кирсе болбойт<br>
+                - Эгер элементти кайра колдонуу керек болсо, аны алгач клондо керек
+            </div>
+        </div>
+
+        <!-- Практикалык мисал: Толук иштелип чыккан мисал -->
+        <div class="section">
+            <h2>💼 Практикалык Мисал: Todo Лист</h2>
+
+            <div class="example-box">
+                <h4>1. Толук Todo Лист (бардык функциялар менен)</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML структурасы:</span>
+<span class="comment">// &lt;div class="todo-container"&gt;</span>
+<span class="comment">//   &lt;input type="text" id="todoInput" placeholder="Жаңы тапшырма..."&gt;</span>
+<span class="comment">//   &lt;button id="addTodoButton"&gt;Кошуу&lt;/button&gt;</span>
+<span class="comment">//   &lt;ul id="todoList"&gt;&lt;/ul&gt;</span>
+<span class="comment">// &lt;/div&gt;</span>
+
+<span class="keyword">const</span> todoInput = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#todoInput'</span>);
+<span class="keyword">const</span> addButton = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#addTodoButton'</span>);
+<span class="keyword">const</span> todoList = <span class="function">document</span>.<span class="function">querySelector</span>(<span class="string">'#todoList'</span>);
+
+<span class="keyword">function</span> <span class="function">createTodoItem</span>(text) {
+    <span class="comment">// li элемент түзүү</span>
+    <span class="keyword">const</span> li = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'li'</span>);
+    li.classList.<span class="function">add</span>(<span class="string">'todo-item'</span>);
+    
+    <span class="comment">// Текст span түзүү</span>
+    <span class="keyword">const</span> textSpan = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'span'</span>);
+    textSpan.textContent = text;
+    textSpan.classList.<span class="function">add</span>(<span class="string">'todo-text'</span>);
+    
+    <span class="comment">// Тоггле кнопкасы (аякталган/аякталбаган)</span>
+    <span class="keyword">const</span> toggleButton = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'button'</span>);
+    toggleButton.textContent = <span class="string">'Аякталган'</span>;
+    toggleButton.classList.<span class="function">add</span>(<span class="string">'toggle-btn'</span>);
+    
+    toggleButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        li.classList.<span class="function">toggle</span>(<span class="string">'completed'</span>);
+        <span class="keyword">if</span> (li.classList.<span class="function">contains</span>(<span class="string">'completed'</span>)) {
+            toggleButton.textContent = <span class="string">'Аякталбаган'</span>;
+            textSpan.style.textDecoration = <span class="string">'line-through'</span>;
+        } <span class="keyword">else</span> {
+            toggleButton.textContent = <span class="string">'Аякталган'</span>;
+            textSpan.style.textDecoration = <span class="string">'none'</span>;
+        }
+    });
+    
+    <span class="comment">// Жок кылуу кнопкасы</span>
+    <span class="keyword">const</span> deleteButton = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'button'</span>);
+    deleteButton.textContent = <span class="string">'Жок кылуу'</span>;
+    deleteButton.classList.<span class="function">add</span>(<span class="string">'delete-btn'</span>);
+    
+    deleteButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        li.<span class="function">remove</span>();
+    });
+    
+    <span class="comment">// Элементтерди кошуу</span>
+    li.<span class="function">append</span>(textSpan, toggleButton, deleteButton);
+    
+    <span class="keyword">return</span> li;
+}
+
+<span class="comment">// Тапшырма кошуу</span>
+<span class="keyword">function</span> <span class="function">addTodo</span>() {
+    <span class="keyword">const</span> text = todoInput.value.trim();
+    
+    <span class="keyword">if</span> (text) {
+        <span class="keyword">const</span> todoItem = <span class="function">createTodoItem</span>(text);
+        todoList.<span class="function">append</span>(todoItem);
+        todoInput.value = <span class="string">''</span>;
+    }
+}
+
+<span class="comment">// Кнопкага басылганда тапшырма кошуу</span>
+addButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, addTodo);
+
+<span class="comment">// Enter басканда тапшырма кошуу</span>
+todoInput.<span class="function">addEventListener</span>(<span class="string">'keypress'</span>, (e) => {
+    <span class="keyword">if</span> (e.key === <span class="string">'Enter'</span>) {
+        <span class="function">addTodo</span>();
+    }
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кеңештер -->
+        <div class="section">
+            <h2>💡 Кеңештер</h2>
+            <div class="success-box">
+                <h3>DOM Manipulation колдонуунун эрежелери:</h3>
+                <ul class="features">
+                    <li><strong>classList</strong> - Класстар менен иштөө үчүн classList колдонуу (className эмес)</li>
+                    <li><strong>createElement</strong> - Жаңы элементтер түзүү</li>
+                    <li><strong>append/prepend</strong> - Элементтерди кошуу (appendChild эмес)</li>
+                    <li><strong>remove</strong> - Элементтерди жок кылуу (removeChild эмес)</li>
+                    <li><strong>Performance</strong> - Көп элемент кошуу үчүн DocumentFragment колдонуу</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <strong>🎯 Жалпы эреже:</strong><br>
+                - <strong>classList.add()</strong> → Класс кошуу<br>
+                - <strong>classList.remove()</strong> → Класс алып салуу<br>
+                - <strong>classList.toggle()</strong> → Классты алмаштыруу<br>
+                - <strong>createElement()</strong> → Жаңы элемент түзүү<br>
+                - <strong>append()</strong> → Акыркыга кошуу<br>
+                - <strong>prepend()</strong> → Биринчиге кошуу<br>
+                - <strong>remove()</strong> → Элемент жок кылуу
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Жалпы каталар:</strong><br>
+                1. <strong>className колдонуу</strong> - Класстар менен иштөө үчүн classList колдонуу керек!<br>
+                2. <strong>appendChild көп колдонуу</strong> - Көп элемент кошуу үчүн append() колдонуу оңой!<br>
+                3. <strong>removeChild колдонуу</strong> - remove() жөнөкөй жана кыскараак!<br>
+                4. <strong>Элемент жок кылгандан кийин колдонуу</strong> - Элемент жок кылгандан кийин ага кирсе болбойт!
+            </div>
+        </div>
+
+        <!-- Жыйынтык -->
+        <div class="section">
+            <h2>🎯 Жыйынтык</h2>
+            <div class="success-box">
+                <h3>DOM Manipulation негизги функциялары:</h3>
+                <ul class="features">
+                    <li><strong>classList.add()</strong> - Класс кошуу</li>
+                    <li><strong>classList.remove()</strong> - Класс алып салуу</li>
+                    <li><strong>classList.toggle()</strong> - Классты алмаштыруу</li>
+                    <li><strong>classList.contains()</strong> - Класс барбы текшерүү</li>
+                    <li><strong>classList.replace()</strong> - Классты алмаштыруу</li>
+                    <li><strong>createElement()</strong> - Жаңы элемент түзүү</li>
+                    <li><strong>append()</strong> - Акыркыга кошуу</li>
+                    <li><strong>prepend()</strong> - Биринчиге кошуу</li>
+                    <li><strong>remove()</strong> - Элемент жок кылуу</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #667eea; color: #666;">
+            <p><strong>DOM Manipulation - Шпаргалка</strong></p>
+            <p>Жакшы окуу! 🚀</p>
+        </div>
+    </div>
+</body>
+</html>
