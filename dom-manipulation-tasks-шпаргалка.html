@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation - Тапшырмалар</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        h4 {
+            color: #667eea;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #e0e7ff15 0%, #c7d2fe15 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .task-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .task-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .task-level {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .level-beginner {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .level-intermediate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .level-advanced {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .task-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .task-description {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .task-requirements {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #2196f3;
+        }
+
+        .task-requirements h4 {
+            color: #2196f3;
+            margin-bottom: 10px;
+        }
+
+        .task-requirements ul {
+            margin-left: 20px;
+        }
+
+        .task-requirements li {
+            margin: 8px 0;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .code-block code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            white-space: pre;
+            display: block;
+        }
+
+        .keyword {
+            color: #c792ea;
+        }
+
+        .string {
+            color: #c3e88d;
+        }
+
+        .function {
+            color: #82aaff;
+        }
+
+        .comment {
+            color: #546e7a;
+            font-style: italic;
+        }
+
+        .number {
+            color: #f78c6c;
+        }
+
+        .solution-toggle {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .solution-toggle:hover {
+            background: #218838;
+        }
+
+        .solution {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .solution.show {
+            display: block;
+        }
+
+        .hint-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tip-box {
+            background: #d1ecf1;
+            border-left: 4px solid #0c5460;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .result-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .result-box h4 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .result-demo {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border: 2px solid #4caf50;
+        }
+
+        .result-demo-box {
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px dashed #ccc;
+            background: #f9f9f9;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .result-demo-box.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .result-demo-button {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .result-demo-button:hover {
+            background: #5568d3;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌳 DOM Manipulation - Тапшырмалар</h1>
+        <div class="intro">
+            <p><strong>Тапшырмалар студенттердин деңгээлине ылайык даярдалган</strong></p>
+            <p>Тапшырмалар кадам-кадам кыйындайт: Башталгыч → Орто → Кыйын</p>
+            <!-- <p>Ар бир тапшырмага чечим мисалы бар (кнопка менен көрсөтүү/жашыруу)</p> -->
+        </div>
+
+        <!-- Башталгыч деңгээл -->
+        <h2>📚 Башталгыч деңгээл</h2>
+
+        <!-- Тапшырма 1 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">1</div>
+                <div>
+                    <h3 class="task-title">classList.add() - Класс кошуу</h3>
+                    <span class="task-level level-beginner">Башталгыч</span>
+                </div>
+            </div>
+            <div class="task-description">
+                <p>HTML'де бир div элемент бар. Сиз кнопкага басылганда, бул div элементине "active" класын кошуунун керек.</p>
+            </div>
+            <div class="task-requirements">
+                <h4>Талаптар:</h4>
+                <ul>
+                    <li>HTML'де div жана button элементтери болушу керек</li>
+                    <li>Кнопкага басылганда div'ке "active" класы кошулушу керек</li>
+                    <li>classList.add() методун колдонуу керек</li>
+                </ul>
+            </div>
+            <div class="result-box">
+                <h4>📊 Натыйжа (Кантип иштеши керек):</h4>
+                <p>Кнопкага басылганда div элементинин стили өзгөрөт (мисалга, арткы фон өзгөрөт). "active" класы кошулганда div көк түскө айланат.</p>
+                <div class="result-demo">
+                    <div id="demo-box-1" class="result-demo-box" style="background: #f9f9f9; color: #333;">Менин боксум</div>
+                    <button class="result-demo-button" onclick="document.getElementById('demo-box-1').classList.add('active'); this.textContent='Классты алып салуу'; this.onclick=function(){document.getElementById('demo-box-1').classList.remove('active'); this.textContent='Классты кошуу'; this.onclick=arguments.callee.caller || function(){};}">Классты кошуу</button>
+                    <style>
+                        #demo-box-1.active {
+                            background: #667eea !important;
+                            color: white !important;
+                            border-color: #667eea !important;
+                        }
+                    </style>
+                </div>
+            </div>
+            <div class="hint-box">
+                <strong>💡 Кеңеш:</strong><br>
+                document.getElementById() же document.querySelector() менен элементтерди алып, addEventListener() менен окуяны кармаңыз.
+            </div>
+            <!-- <button class="solution-toggle" onclick="toggleSolution('solution1')">Чечимди көрсөтүү</button> -->
+            <div class="solution" id="solution1">
+                <h4>Чечим:</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML</span>
+&lt;div id=<span class="string">"myBox"</span>&gt;Менин боксум&lt;/div&gt;
+&lt;button id=<span class="string">"addClassBtn"</span>&gt;Классты кошуу&lt;/button&gt;
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">const</span> box = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'myBox'</span>);
+<span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'addClassBtn'</span>);
+
+button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    box.classList.<span class="function">add</span>(<span class="string">'active'</span>);
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Тапшырма 2 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">2</div>
+                <div>
+                    <h3 class="task-title">classList.remove() - Класс алып салуу</h3>
+                    <span class="task-level level-beginner">Башталгыч</span>
+                </div>
+            </div>
+            <div class="task-description">
+                <p>HTML'де бир div элемент бар, ага "highlight" класы кошулган. Сиз кнопкага басылганда, бул классты алып салуунун керек.</p>
+            </div>
+            <div class="task-requirements">
+                <h4>Талаптар:</h4>
+                <ul>
+                    <li>HTML'де div элементи "highlight" класы менен болушу керек</li>
+                    <li>Кнопкага басылганда "highlight" класы алып салынганы керек</li>
+                    <li>classList.remove() методун колдонуу керек</li>
+                </ul>
+            </div>
+            <div class="result-box">
+                <h4>📊 Натыйжа (Кантип иштеши керек):</h4>
+                <p>Баштапкыда div элементи сары фон менен (highlight класы менен). Кнопкага басылганда highlight класы алып салынып, фон кадимки абалга келет.</p>
+                <div class="result-demo">
+                    <div id="demo-box-2" class="result-demo-box" style="background: #ffeb3b; color: #333;">Менин боксум (highlight класы менен)</div>
+                    <button class="result-demo-button" onclick="document.getElementById('demo-box-2').classList.remove('highlight'); this.textContent='Классты кайра кошуу'; this.onclick=function(){document.getElementById('demo-box-2').classList.add('highlight'); this.textContent='Классты алып салуу'; this.onclick=arguments.callee.caller || function(){};}">Классты алып салуу</button>
+                    <style>
+                        #demo-box-2.highlight {
+                            background: #ffeb3b !important;
+                        }
+                    </style>
+                </div>
+            </div>
+            <!-- <button class="solution-toggle" onclick="toggleSolution('solution2')">Чечимди көрсөтүү</button> -->
+            <div class="solution" id="solution2">
+                <h4>Чечим:</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML</span>
+&lt;div id=<span class="string">"myBox"</span> class=<span class="string">"highlight"</span>&gt;Менин боксум&lt;/div&gt;
+&lt;button id=<span class="string">"removeClassBtn"</span>&gt;Классты алып салуу&lt;/button&gt;
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">const</span> box = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'myBox'</span>);
+<span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'removeClassBtn'</span>);
+
+button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    box.classList.<span class="function">remove</span>(<span class="string">'highlight'</span>);
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Тапшырма 3 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">3</div>
+                <div>
+                    <h3 class="task-title">classList.toggle() - Классты алмаштыруу</h3>
+                    <span class="task-level level-beginner">Башталгыч</span>
+                </div>
+            </div>
+            <div class="task-description">
+                <p>Бир кнопка жана бир div элемент бар. Кнопкага басылганда, div элементинин "active" класы кошулушу же алып салынганы керек (toggle).</p>
+            </div>
+            <div class="task-requirements">
+                <h4>Талаптар:</h4>
+                <ul>
+                    <li>Биринчи басылганда "active" класы кошулушу керек</li>
+                    <li>Экинчи басылганда "active" класы алып салынганы керек</li>
+                    <li>classList.toggle() методун колдонуу керек</li>
+                </ul>
+            </div>
+            <div class="result-box">
+                <h4>📊 Натыйжа (Кантип иштеши керек):</h4>
+                <p>Кнопкага биринчи басылганда div көк түскө айланат. Экинчи басылганда кадимки абалга келет. Ар бир басылганда алмашат (toggle).</p>
+                <div class="result-demo">
+                    <div id="demo-box-3" class="result-demo-box" style="background: #f9f9f9; color: #333;">Менин боксум</div>
+                    <button class="result-demo-button" onclick="document.getElementById('demo-box-3').classList.toggle('active')">Классты алмаштыруу</button>
+                    <style>
+                        #demo-box-3.active {
+                            background: #667eea !important;
+                            color: white !important;
+                            border-color: #667eea !important;
+                        }
+                    </style>
+                </div>
+            </div>
+            <!-- <button class="solution-toggle" onclick="toggleSolution('solution3')">Чечимди көрсөтүү</button> -->
+            <div class="solution" id="solution3">
+                <h4>Чечим:</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML</span>
+&lt;div id=<span class="string">"myBox"</span>&gt;Менин боксум&lt;/div&gt;
+&lt;button id=<span class="string">"toggleBtn"</span>&gt;Классты алмаштыруу&lt;/button&gt;
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">const</span> box = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'myBox'</span>);
+<span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'toggleBtn'</span>);
+
+button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    box.classList.<span class="function">toggle</span>(<span class="string">'active'</span>);
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Тапшырма 4 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">4</div>
+                <div>
+                    <h3 class="task-title">createElement() - Жаңы элемент түзүү</h3>
+                    <span class="task-level level-beginner">Башталгыч</span>
+                </div>
+            </div>
+            <div class="task-description">
+                <p>Бир кнопка бар. Кнопкага басылганда, жаңы параграф (p) элементи түзүлүп, "Салам, JavaScript!" тексти менен контейнерге кошулушу керек.</p>
+            </div>
+            <div class="task-requirements">
+                <h4>Талаптар:</h4>
+                <ul>
+                    <li>createElement() менен параграф элементи түзүлүшү керек</li>
+                    <li>textContent же innerHTML менен текст кошулушу керек</li>
+                    <li>append() же appendChild() менен контейнерге кошулушу керек</li>
+                </ul>
+            </div>
+            <div class="result-box">
+                <h4>📊 Натыйжа (Кантип иштеши керек):</h4>
+                <p>Кнопкага басылганда контейнерге "Салам, JavaScript!" тексти менен жаңы параграф кошулат. Ар жолу басылганда жаңы параграф кошулат.</p>
+                <div class="result-demo">
+                    <div id="demo-container-4" style="min-height: 50px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; background: white; margin-bottom: 10px;"></div>
+                    <button class="result-demo-button" onclick="const p = document.createElement('p'); p.textContent = 'Салам, JavaScript!'; document.getElementById('demo-container-4').append(p);">Текст кошуу</button>
+                </div>
+            </div>
+            <!-- <button class="solution-toggle" onclick="toggleSolution('solution4')">Чечимди көрсөтүү</button> -->
+            <div class="solution" id="solution4">
+                <h4>Чечим:</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML</span>
+&lt;div id=<span class="string">"container"</span>&gt;&lt;/div&gt;
+&lt;button id=<span class="string">"addTextBtn"</span>&gt;Текст кошуу&lt;/button&gt;
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">const</span> container = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'container'</span>);
+<span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'addTextBtn'</span>);
+
+button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    <span class="keyword">const</span> paragraph = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'p'</span>);
+    paragraph.textContent = <span class="string">'Салам, JavaScript!'</span>;
+    container.<span class="function">append</span>(paragraph);
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Орто деңгээл -->
+        <h2>📖 Орто деңгээл</h2>
+
+        <!-- Тапшырма 5 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">5</div>
+                <div>
+                    <h3 class="task-title">append() - Көп элемент кошуу</h3>
+                    <span class="task-level level-intermediate">Орто</span>
+                </div>
+            </div>
+            <div class="task-description">
+                <p>Бир кнопка бар. Кнопкага басылганда, 3 жаңы div элементи түзүлүп, ар бирине "Элемент 1", "Элемент 2", "Элемент 3" текстери кошулуп, бир эле жолдо контейнерге кошулушу керек.</p>
+            </div>
+            <div class="task-requirements">
+                <h4>Талаптар:</h4>
+                <ul>
+                    <li>3 div элементи түзүлүшү керек</li>
+                    <li>Ар бирине өз тексти кошулушу керек</li>
+                    <li>append() менен бир эле жолдо кошулушу керек</li>
+                </ul>
+            </div>
+            <div class="result-box">
+                <h4>📊 Натыйжа (Кантип иштеши керек):</h4>
+                <p>Кнопкага басылганда контейнерге 3 div элементи бир эле учурда кошулат: "Элемент 1", "Элемент 2", "Элемент 3". Ар элемент акыркыга кошулат.</p>
+                <div class="result-demo">
+                    <div id="demo-container-5" style="min-height: 50px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; background: white; margin-bottom: 10px;"></div>
+                    <button class="result-demo-button" onclick="const div1 = document.createElement('div'); div1.textContent = 'Элемент 1'; const div2 = document.createElement('div'); div2.textContent = 'Элемент 2'; const div3 = document.createElement('div'); div3.textContent = 'Элемент 3'; document.getElementById('demo-container-5').append(div1, div2, div3); this.disabled=true;">Элементтерди кошуу</button>
+                </div>
+            </div>
+            <!-- <button class="solution-toggle" onclick="toggleSolution('solution5')">Чечимди көрсөтүү</button> -->
+            <div class="solution" id="solution5">
+                <h4>Чечим:</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML</span>
+&lt;div id=<span class="string">"container"</span>&gt;&lt;/div&gt;
+&lt;button id=<span class="string">"addElementsBtn"</span>&gt;Элементтерди кошуу&lt;/button&gt;
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">const</span> container = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'container'</span>);
+<span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'addElementsBtn'</span>);
+
+button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    <span class="keyword">const</span> div1 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+    <span class="keyword">const</span> div2 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+    <span class="keyword">const</span> div3 = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+    
+    div1.textContent = <span class="string">'Элемент 1'</span>;
+    div2.textContent = <span class="string">'Элемент 2'</span>;
+    div3.textContent = <span class="string">'Элемент 3'</span>;
+    
+    container.<span class="function">append</span>(div1, div2, div3);
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Тапшырма 6 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">6</div>
+                <div>
+                    <h3 class="task-title">remove() - Элемент жок кылуу</h3>
+                    <span class="task-level level-intermediate">Орто</span>
+                </div>
+            </div>
+            <div class="task-description">
+                <p>HTML'де бир нече div элементтер бар. Ар бир div'те "Жок кылуу" кнопкасы бар. Кнопкага басылганда, ал div элементи DOM'дон алып салынганы керек.</p>
+            </div>
+            <div class="task-requirements">
+                <h4>Талаптар:</h4>
+                <ul>
+                    <li>Ар бир div'те "Жок кылуу" кнопкасы болушу керек</li>
+                    <li>Кнопкага басылганда, ошол div элементи remove() менен алып салынганы керек</li>
+                    <li>this же closest() методун колдоно аласыз</li>
+                </ul>
+            </div>
+            <div class="result-box">
+                <h4>📊 Натыйжа (Кантип иштеши керек):</h4>
+                <p>Ар бир div'те "Жок кылуу" кнопкасы бар. Кнопкага басылганда, ошол div элементи DOM'дон алып салынат (көрүнбөйт).</p>
+                <div class="result-demo">
+                    <div id="demo-item-1" style="padding: 10px; margin: 5px 0; border: 1px solid #ccc; background: white; border-radius: 5px;">
+                        Элемент 1
+                        <button class="result-demo-button" onclick="document.getElementById('demo-item-1').remove()">Жок кылуу</button>
+                    </div>
+                    <div id="demo-item-2" style="padding: 10px; margin: 5px 0; border: 1px solid #ccc; background: white; border-radius: 5px;">
+                        Элемент 2
+                        <button class="result-demo-button" onclick="document.getElementById('demo-item-2').remove()">Жок кылуу</button>
+                    </div>
+                </div>
+            </div>
+            <div class="hint-box">
+                <strong>💡 Кеңеш:</strong><br>
+                button.addEventListener() ичинде this.parentElement же button.closest('div') менен div элементине кире аласыз.
+            </div>
+            <!-- <button class="solution-toggle" onclick="toggleSolution('solution6')">Чечимди көрсөтүү</button> -->
+            <div class="solution" id="solution6">
+                <h4>Чечим:</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML</span>
+&lt;div class=<span class="string">"item"</span>&gt;
+    Элемент 1
+    &lt;button class=<span class="string">"deleteBtn"</span>&gt;Жок кылуу&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=<span class="string">"item"</span>&gt;
+    Элемент 2
+    &lt;button class=<span class="string">"deleteBtn"</span>&gt;Жок кылуу&lt;/button&gt;
+&lt;/div&gt;
+
+<span class="comment">// JavaScript - Вариант 1</span>
+<span class="keyword">const</span> deleteButtons = <span class="function">document</span>.<span class="function">querySelectorAll</span>(<span class="string">'.deleteBtn'</span>);
+
+deleteButtons.<span class="function">forEach</span>((button) => {
+    button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        button.parentElement.<span class="function">remove</span>();
+    });
+});
+
+<span class="comment">// JavaScript - Вариант 2 (closest менен)</span>
+<span class="keyword">const</span> deleteButtons2 = <span class="function">document</span>.<span class="function">querySelectorAll</span>(<span class="string">'.deleteBtn'</span>);
+
+deleteButtons2.<span class="function">forEach</span>((button) => {
+    button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        button.closest(<span class="string">'.item'</span>).<span class="function">remove</span>();
+    });
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Тапшырма 7 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">7</div>
+                <div>
+                    <h3 class="task-title">prepend() - Биринчиге кошуу</h3>
+                    <span class="task-level level-intermediate">Орто</span>
+                </div>
+            </div>
+            <div class="task-description">
+                <p>HTML'де бир контейнер жана бир нече элемент бар. "Жаңы элемент" кнопкасы бар. Кнопкага басылганда, жаңы элемент контейнердин биринчи элементи катары кошулушу керек.</p>
+            </div>
+            <div class="task-requirements">
+                <h4>Талаптар:</h4>
+                <ul>
+                    <li>Жаңы элемент prepend() менен биринчиге кошулушу керек</li>
+                    <li>Элемент текст менен болушу керек</li>
+                </ul>
+            </div>
+            <div class="result-box">
+                <h4>📊 Натыйжа (Кантип иштеши керек):</h4>
+                <p>Кнопкага басылганда жаңы элемент контейнердин биринчи элементи катары кошулат. Башка элементтер төмөн жылдырылат.</p>
+                <div class="result-demo">
+                    <div id="demo-container-7" style="min-height: 50px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; background: white; margin-bottom: 10px;">
+                        <div>Элемент 1</div>
+                        <div>Элемент 2</div>
+                    </div>
+                    <button class="result-demo-button" onclick="const newDiv = document.createElement('div'); newDiv.textContent = 'Жаңы элемент (биринчиге)'; document.getElementById('demo-container-7').prepend(newDiv);">Жаңы элемент</button>
+                </div>
+            </div>
+            <!-- <button class="solution-toggle" onclick="toggleSolution('solution7')">Чечимди көрсөтүү</button> -->
+            <div class="solution" id="solution7">
+                <h4>Чечим:</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML</span>
+&lt;div id=<span class="string">"container"</span>&gt;
+    &lt;div&gt;Элемент 1&lt;/div&gt;
+    &lt;div&gt;Элемент 2&lt;/div&gt;
+&lt;/div&gt;
+&lt;button id=<span class="string">"prependBtn"</span>&gt;Жаңы элемент&lt;/button&gt;
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">const</span> container = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'container'</span>);
+<span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'prependBtn'</span>);
+
+button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    <span class="keyword">const</span> newDiv = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+    newDiv.textContent = <span class="string">'Жаңы элемент (биринчиге кошулду)'</span>;
+    container.<span class="function">prepend</span>(newDiv);
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Тапшырма 8 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">8</div>
+                <div>
+                    <h3 class="task-title">Карточка түзүү</h3>
+                    <span class="task-level level-intermediate">Орто</span>
+                </div>
+            </div>
+            <div class="task-description">
+                <p>Бир кнопка бар. Кнопкага басылганда, карточка түзүлүп кошулушу керек. Карточкада баштык (h3), текст (p), жана "Жок кылуу" кнопкасы болушу керек. "Жок кылуу" кнопкасына басылганда, карточка жок кылынганы керек.</p>
+            </div>
+            <div class="task-requirements">
+                <h4>Талаптар:</h4>
+                <ul>
+                    <li>Карточка createElement() менен түзүлүшү керек</li>
+                    <li>h3, p, button элементтери болушу керек</li>
+                    <li>Элементтер append() менен карточкага кошулушу керек</li>
+                    <li>"Жок кылуу" кнопкасы remove() менен карточканы жок кылсын</li>
+                </ul>
+            </div>
+            <div class="result-box">
+                <h4>📊 Натыйжа (Кантип иштеши керек):</h4>
+                <p>Кнопкага басылганда карточка түзүлүп кошулат. Карточкада баштык, текст жана "Жок кылуу" кнопкасы бар. "Жок кылуу" кнопкасына басылганда карточка жок кылынат.</p>
+                <div class="result-demo">
+                    <div id="demo-container-8" style="min-height: 50px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; background: white; margin-bottom: 10px;"></div>
+                    <button class="result-demo-button" onclick="const card = document.createElement('div'); card.style.border = '2px solid #667eea'; card.style.padding = '15px'; card.style.margin = '10px 0'; card.style.borderRadius = '5px'; card.style.background = 'white'; const h3 = document.createElement('h3'); h3.textContent = 'Карточканын баштыгы'; h3.style.margin = '0 0 10px 0'; const p = document.createElement('p'); p.textContent = 'Бул карточканын тексти'; const btn = document.createElement('button'); btn.textContent = 'Жок кылуу'; btn.className = 'result-demo-button'; btn.onclick = function() { card.remove(); }; card.append(h3, p, btn); document.getElementById('demo-container-8').append(card);">Карточка кошуу</button>
+                </div>
+            </div>
+            <!-- <button class="solution-toggle" onclick="toggleSolution('solution8')">Чечимди көрсөтүү</button> -->
+            <div class="solution" id="solution8">
+                <h4>Чечим:</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML</span>
+&lt;div id=<span class="string">"container"</span>&gt;&lt;/div&gt;
+&lt;button id=<span class="string">"addCardBtn"</span>&gt;Карточка кошуу&lt;/button&gt;
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">const</span> container = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'container'</span>);
+<span class="keyword">const</span> addButton = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'addCardBtn'</span>);
+
+addButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+    <span class="comment">// Карточка контейнер</span>
+    <span class="keyword">const</span> card = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+    card.classList.<span class="function">add</span>(<span class="string">'card'</span>);
+    
+    <span class="comment">// Баштык</span>
+    <span class="keyword">const</span> heading = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'h3'</span>);
+    heading.textContent = <span class="string">'Карточканын баштыгы'</span>;
+    
+    <span class="comment">// Текст</span>
+    <span class="keyword">const</span> text = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'p'</span>);
+    text.textContent = <span class="string">'Бул карточканын тексти'</span>;
+    
+    <span class="comment">// Жок кылуу кнопкасы</span>
+    <span class="keyword">const</span> deleteButton = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'button'</span>);
+    deleteButton.textContent = <span class="string">'Жок кылуу'</span>;
+    deleteButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        card.<span class="function">remove</span>();
+    });
+    
+    <span class="comment">// Элементтерди карточкага кошуу</span>
+    card.<span class="function">append</span>(heading, text, deleteButton);
+    
+    <span class="comment">// Карточканы контейнерге кошуу</span>
+    container.<span class="function">append</span>(card);
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кыйын деңгээл -->
+        <h2>🔥 Кыйын деңгээл</h2>
+
+        <!-- Тапшырма 9 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">9</div>
+                <div>
+                    <h3 class="task-title">Todo Лист</h3>
+                    <span class="task-level level-advanced">Кыйын</span>
+                </div>
+            </div>
+            <div class="task-description">
+                <p>Todo лист түзүңүз. Input талаасы менен тапшырма киргизип, "Кошуу" кнопкасы менен листке кошуу. Ар бир тапшырмада "Аякталды" жана "Жок кылуу" кнопкалары болушу керек.</p>
+            </div>
+            <div class="task-requirements">
+                <h4>Талаптар:</h4>
+                <ul>
+                    <li>Input талаасынан текст алуу</li>
+                    <li>Тапшырма кошулганда лист элемент түзүү</li>
+                    <li>"Аякталды" кнопкасы класс кошуп, текст стилин өзгөртсүн</li>
+                    <li>"Жок кылуу" кнопкасы элементти алып салсын</li>
+                    <li>Input талаасын тазалоо</li>
+                </ul>
+            </div>
+            <div class="result-box">
+                <h4>📊 Натыйжа (Кантип иштеши керек):</h4>
+                <p>Input талаасына тапшырма жазылып, "Кошуу" кнопкасына басылганда листке кошулат. Ар бир тапшырмада "Аякталды" жана "Жок кылуу" кнопкалары бар. "Аякталды" басылганда текст сызык менен өтөт. "Жок кылуу" басылганда тапшырма жок кылынат.</p>
+                <div class="result-demo" style="background: white; padding: 15px;">
+                    <input type="text" id="demo-todo-input" placeholder="Тапшырма жазыңыз..." style="padding: 8px; width: 70%; margin-right: 5px;">
+                    <button class="result-demo-button" onclick="const text = document.getElementById('demo-todo-input').value.trim(); if(text) { const li = document.createElement('li'); li.style.padding = '10px'; li.style.margin = '5px 0'; li.style.border = '1px solid #ccc'; li.style.borderRadius = '5px'; li.style.background = 'white'; li.style.listStyle = 'none'; const span = document.createElement('span'); span.textContent = text; span.style.marginRight = '10px'; const completeBtn = document.createElement('button'); completeBtn.textContent = 'Аякталды'; completeBtn.className = 'result-demo-button'; completeBtn.style.marginRight = '5px'; completeBtn.onclick = function() { span.style.textDecoration = span.style.textDecoration === 'line-through' ? 'none' : 'line-through'; span.style.color = span.style.color === 'rgb(153, 153, 153)' ? '#000' : '#999'; }; const deleteBtn = document.createElement('button'); deleteBtn.textContent = 'Жок кылуу'; deleteBtn.className = 'result-demo-button'; deleteBtn.onclick = function() { li.remove(); }; li.append(span, completeBtn, deleteBtn); document.getElementById('demo-todo-list').append(li); document.getElementById('demo-todo-input').value = ''; }">Кошуу</button>
+                    <ul id="demo-todo-list" style="margin-top: 15px; padding: 0;"></ul>
+                </div>
+            </div>
+            <div class="tip-box">
+                <strong>💡 Кеңеш:</strong><br>
+                Input'тун value'sун алуу үчүн input.value колдонуңуз. Текст бош эмес экенин текшериңиз (trim()).
+            </div>
+            <!-- <button class="solution-toggle" onclick="toggleSolution('solution9')">Чечимди көрсөтүү</button> -->
+            <div class="solution" id="solution9">
+                <h4>Чечим:</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML</span>
+&lt;div id=<span class="string">"todoContainer"</span>&gt;
+    &lt;input type=<span class="string">"text"</span> id=<span class="string">"todoInput"</span> placeholder=<span class="string">"Тапшырма жазыңыз..."</span>&gt;
+    &lt;button id=<span class="string">"addTodoBtn"</span>&gt;Кошуу&lt;/button&gt;
+    &lt;ul id=<span class="string">"todoList"</span>&gt;&lt;/ul&gt;
+&lt;/div&gt;
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">const</span> todoInput = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'todoInput'</span>);
+<span class="keyword">const</span> addButton = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'addTodoBtn'</span>);
+<span class="keyword">const</span> todoList = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'todoList'</span>);
+
+<span class="keyword">function</span> <span class="function">addTodo</span>() {
+    <span class="keyword">const</span> text = todoInput.value.trim();
+    
+    <span class="keyword">if</span> (text === <span class="string">''</span>) {
+        <span class="function">alert</span>(<span class="string">'Тапшырма жазыңыз!'</span>);
+        <span class="keyword">return</span>;
+    }
+    
+    <span class="comment">// Лист элемент түзүү</span>
+    <span class="keyword">const</span> li = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'li'</span>);
+    li.classList.<span class="function">add</span>(<span class="string">'todo-item'</span>);
+    
+    <span class="comment">// Текст span</span>
+    <span class="keyword">const</span> textSpan = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'span'</span>);
+    textSpan.textContent = text;
+    
+    <span class="comment">// Аякталды кнопкасы</span>
+    <span class="keyword">const</span> completeBtn = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'button'</span>);
+    completeBtn.textContent = <span class="string">'Аякталды'</span>;
+    completeBtn.classList.<span class="function">add</span>(<span class="string">'complete-btn'</span>);
+    completeBtn.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        li.classList.<span class="function">toggle</span>(<span class="string">'completed'</span>);
+        <span class="keyword">if</span> (li.classList.<span class="function">contains</span>(<span class="string">'completed'</span>)) {
+            textSpan.style.textDecoration = <span class="string">'line-through'</span>;
+            textSpan.style.color = <span class="string">'#999'</span>;
+        } <span class="keyword">else</span> {
+            textSpan.style.textDecoration = <span class="string">'none'</span>;
+            textSpan.style.color = <span class="string">'#000'</span>;
+        }
+    });
+    
+    <span class="comment">// Жок кылуу кнопкасы</span>
+    <span class="keyword">const</span> deleteBtn = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'button'</span>);
+    deleteBtn.textContent = <span class="string">'Жок кылуу'</span>;
+    deleteBtn.classList.<span class="function">add</span>(<span class="string">'delete-btn'</span>);
+    deleteBtn.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        li.<span class="function">remove</span>();
+    });
+    
+    <span class="comment">// Элементтерди кошуу</span>
+    li.<span class="function">append</span>(textSpan, completeBtn, deleteBtn);
+    todoList.<span class="function">append</span>(li);
+    
+    <span class="comment">// Input тазалоо</span>
+    todoInput.value = <span class="string">''</span>;
+}
+
+addButton.<span class="function">addEventListener</span>(<span class="string">'click'</span>, addTodo);
+
+<span class="comment">// Enter басканда да кошуу</span>
+todoInput.<span class="function">addEventListener</span>(<span class="string">'keypress'</span>, (e) => {
+    <span class="keyword">if</span> (e.key === <span class="string">'Enter'</span>) {
+        <span class="function">addTodo</span>();
+    }
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Тапшырма 10 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">10</div>
+                <div>
+                    <h3 class="task-title">Динамикалык карточкалар менен продукт лист</h3>
+                    <span class="task-level level-advanced">Кыйын</span>
+                </div>
+            </div>
+            <div class="task-description">
+                <p>Продукт лист түзүңүз. Форма менен продукт кошуу (аты, баа, сүрөт URL). Ар бир продукт карточка катары көрсөтүлүп, "Жок кылуу" кнопкасы болушу керек.</p>
+            </div>
+            <div class="task-requirements">
+                <h4>Талаптар:</h4>
+                <ul>
+                    <li>Формада 3 input: аты, баа, сүрөт URL</li>
+                    <li>Карточкада: сүрөт (img), аты (h3), баа (p), "Жок кылуу" кнопкасы</li>
+                    <li>Баанын форматы: "1000 сом"</li>
+                    <li>Сүрөт жок болсо, placeholder сүрөт көрсөтүлсүн</li>
+                </ul>
+            </div>
+            <div class="result-box">
+                <h4>📊 Натыйжа (Кантип иштеши керек):</h4>
+                <p>Форма менен продукт маалыматын киргизип, "Продукт кошуу" кнопкасына басылганда карточка түзүлүп кошулат. Карточкада сүрөт (же placeholder), продукттын аты, баасы жана "Жок кылуу" кнопкасы бар. "Жок кылуу" кнопкасына басылганда продукт карточкасы жок кылынат.</p>
+                <div class="result-demo" style="background: white; padding: 15px;">
+                    <form onsubmit="event.preventDefault(); const name = document.getElementById('demo-product-name').value; const price = document.getElementById('demo-product-price').value; if(name && price) { const card = document.createElement('div'); card.style.border = '2px solid #667eea'; card.style.padding = '15px'; card.style.margin = '10px 0'; card.style.borderRadius = '5px'; card.style.background = 'white'; card.style.display = 'inline-block'; card.style.width = '200px'; card.style.marginRight = '10px'; const img = document.createElement('img'); img.src = document.getElementById('demo-product-image').value || 'https://via.placeholder.com/200'; img.style.width = '100%'; img.style.height = '150px'; img.style.objectFit = 'cover'; img.style.borderRadius = '5px'; const h3 = document.createElement('h3'); h3.textContent = name; h3.style.margin = '10px 0'; const p = document.createElement('p'); p.textContent = price + ' сом'; p.style.fontWeight = 'bold'; p.style.color = '#667eea'; const btn = document.createElement('button'); btn.textContent = 'Жок кылуу'; btn.className = 'result-demo-button'; btn.onclick = function() { card.remove(); }; card.append(img, h3, p, btn); document.getElementById('demo-products-container').append(card); document.getElementById('demo-product-form').reset(); }">
+                        <input type="text" id="demo-product-name" placeholder="Продукттын аты" style="padding: 8px; width: 100%; margin-bottom: 5px;" required>
+                        <input type="number" id="demo-product-price" placeholder="Баасы" style="padding: 8px; width: 100%; margin-bottom: 5px;" required>
+                        <input type="url" id="demo-product-image" placeholder="Сүрөт URL (мисалга)" style="padding: 8px; width: 100%; margin-bottom: 5px;">
+                        <button type="submit" class="result-demo-button" style="width: 100%;">Продукт кошуу</button>
+                    </form>
+                    <div id="demo-products-container" style="margin-top: 15px; display: flex; flex-wrap: wrap;"></div>
+                </div>
+            </div>
+            <!-- <button class="solution-toggle" onclick="toggleSolution('solution10')">Чечимди көрсөтүү</button> -->
+            <div class="solution" id="solution10">
+                <h4>Чечим:</h4>
+                <div class="code-block">
+<code><span class="comment">// HTML</span>
+&lt;form id=<span class="string">"productForm"</span>&gt;
+    &lt;input type=<span class="string">"text"</span> id=<span class="string">"productName"</span> placeholder=<span class="string">"Продукттын аты"</span> required&gt;
+    &lt;input type=<span class="string">"number"</span> id=<span class="string">"productPrice"</span> placeholder=<span class="string">"Баасы"</span> required&gt;
+    &lt;input type=<span class="string">"url"</span> id=<span class="string">"productImage"</span> placeholder=<span class="string">"Сүрөт URL (мисалга)"</span>&gt;
+    &lt;button type=<span class="string">"submit"</span>&gt;Продукт кошуу&lt;/button&gt;
+&lt;/form&gt;
+&lt;div id=<span class="string">"productsContainer"</span>&gt;&lt;/div&gt;
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">const</span> form = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'productForm'</span>);
+<span class="keyword">const</span> productsContainer = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'productsContainer'</span>);
+
+form.<span class="function">addEventListener</span>(<span class="string">'submit'</span>, (e) => {
+    e.preventDefault(); <span class="comment">// Форма submit болбосун</span>
+    
+    <span class="keyword">const</span> name = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'productName'</span>).value.trim();
+    <span class="keyword">const</span> price = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'productPrice'</span>).value;
+    <span class="keyword">const</span> imageUrl = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">'productImage'</span>).value.trim();
+    
+    <span class="keyword">if</span> (!name || !price) {
+        <span class="function">alert</span>(<span class="string">'Аты жана баасы талап кылынат!'</span>);
+        <span class="keyword">return</span>;
+    }
+    
+    <span class="comment">// Карточка түзүү</span>
+    <span class="keyword">const</span> card = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+    card.classList.<span class="function">add</span>(<span class="string">'product-card'</span>);
+    
+    <span class="comment">// Сүрөт</span>
+    <span class="keyword">const</span> image = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'img'</span>);
+    <span class="keyword">if</span> (imageUrl) {
+        image.src = imageUrl;
+        image.alt = name;
+    } <span class="keyword">else</span> {
+        image.src = <span class="string">'https://via.placeholder.com/200'</span>; <span class="comment">// Placeholder сүрөт</span>
+        image.alt = <span class="string">'Сүрөт жок'</span>;
+    }
+    image.style.width = <span class="string">'100%'</span>;
+    image.style.height = <span class="string">'200px'</span>;
+    image.style.objectFit = <span class="string">'cover'</span>;
+    
+    <span class="comment">// Аты</span>
+    <span class="keyword">const</span> heading = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'h3'</span>);
+    heading.textContent = name;
+    
+    <span class="comment">// Баа</span>
+    <span class="keyword">const</span> priceElement = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'p'</span>);
+    priceElement.textContent = price + <span class="string">' сом'</span>;
+    priceElement.style.fontWeight = <span class="string">'bold'</span>;
+    priceElement.style.color = <span class="string">'#667eea'</span>;
+    
+    <span class="comment">// Жок кылуу кнопкасы</span>
+    <span class="keyword">const</span> deleteBtn = <span class="function">document</span>.<span class="function">createElement</span>(<span class="string">'button'</span>);
+    deleteBtn.textContent = <span class="string">'Жок кылуу'</span>;
+    deleteBtn.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        card.<span class="function">remove</span>();
+    });
+    
+    <span class="comment">// Элементтерди кошуу</span>
+    card.<span class="function">append</span>(image, heading, priceElement, deleteBtn);
+    productsContainer.<span class="function">append</span>(card);
+    
+    <span class="comment">// Форманы тазалоо</span>
+    form.reset();
+});</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Жыйынтык -->
+        <div class="task-card" style="background: #d4edda; border-left-color: #28a745;">
+            <h3 style="color: #155724; margin-bottom: 15px;">🎯 Тапшырмаларды бүтүргөндөн кийин:</h3>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+                <li>✅ classList менен иштөөнү билесиз (add, remove, toggle)</li>
+                <li>✅ createElement() менен элементтер түзө аласыз</li>
+                <li>✅ append() жана prepend() менен элементтерди коша аласыз</li>
+                <li>✅ remove() менен элементтерди жок кыла аласыз</li>
+                <li>✅ Толук иштелип чыккан проекттерди түзө аласыз</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function toggleSolution(id) {
+            const solution = document.getElementById(id);
+            solution.classList.toggle('show');
+            const button = solution.previousElementSibling;
+            if (solution.classList.contains('show')) {
+                button.textContent = 'Чечимди жашыруу';
+            } else {
+                button.textContent = 'Чечимди көрсөтүү';
+            }
+        }
+    </script>
+</body>
+</html>
